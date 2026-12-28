@@ -617,6 +617,56 @@ The difference is **how the sender behaves**:
 - **Unbuffered** is like handing a cup directly to someone. You wait until they take it.
 - **Buffered** is like putting cups on a counter. You leave them and move on, and you only wait if the counter is full.
 
+#### Mutex
+
+A mutex is a lock for shared data. Think of a **shared notebook** where 2 people count cups, and only the person holding the pen can write.
+
+```go
+package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+var cups = 0
+var lock sync.Mutex
+var wg sync.WaitGroup
+
+func addCup() {
+    lock.Lock()     // pick up the pen
+    cups = cups + 1 // write the new number
+    lock.Unlock()   // put the pen down
+    wg.Done()       // say "I'm finished"
+}
+
+func main() {
+    wg.Add(2)   // 2 tasks to wait for
+    go addCup()
+    go addCup()
+    wg.Wait()   // wait for both
+    fmt.Println(cups)
+}
+```
+
+Output:
+
+```
+2
+```
+
+Here's what happens:
+
+1. `cups` starts at 0.
+2. Two goroutines both want to add 1.
+3. One gets the lock first, changes 0 to 1, and unlocks.
+4. The other, which was waiting, changes 1 to 2 and unlocks.
+5. `main` prints 2.
+
+**Why lock?** Without it, both might read 0 at the same moment and both write 1. One cup would be lost.
+
+So a mutex simply means **"one at a time, please"**.
+
 #### Questions and Answers
 
 **Question 1:** If I start two goroutines tracked by a WaitGroup, then start a third goroutine, and put `wg.Wait()` at the end, does the third wait for the first two?
