@@ -20,7 +20,7 @@ Welcome to this concise tutorial that will get you started with the Go programmi
 Go can be installed from the official website.
 ```bash
 # Windows (PowerShell)
-choco install golang
+winget install GoLang.Go
 # macOS (Homebrew)
 brew install go
 # Linux (Debian/Ubuntu)
