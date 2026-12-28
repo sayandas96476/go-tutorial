@@ -14,4 +14,4 @@ func main() {
 }
 
 
-/*error: b := 2 outside of function */
+/*error: b := 2 outside of function*/
