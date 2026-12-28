@@ -9,3 +9,5 @@ func main() {
 	var c int = a + b
 	fmt.Println("Sum of 2 numbers:", c)
 }
+
+// Sum of 2 numbers:3
